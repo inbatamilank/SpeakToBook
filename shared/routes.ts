@@ -2,8 +2,8 @@ import { z } from 'zod';
 import { 
   insertDoctorSchema, insertRailwaySchema, insertFlightSchema, 
   insertHotelSchema, insertRestaurantSchema, insertContactSchema,
-  doctorAppointments, railwayTickets, flightBookings,
-  hotelBookings, restaurantReservations, contactMessages
+  type DoctorAppointment, type RailwayTicket, type FlightBooking,
+  type HotelBooking, type RestaurantReservation, type ContactMessage
 } from './schema';
 
 export const errorSchemas = {
@@ -23,7 +23,7 @@ export const api = {
       path: '/api/doctor' as const,
       input: insertDoctorSchema,
       responses: {
-        201: z.custom<typeof doctorAppointments.$inferSelect>(),
+        201: z.custom<DoctorAppointment>(),
         400: errorSchemas.validation,
       }
     },
@@ -31,7 +31,15 @@ export const api = {
       method: 'GET' as const,
       path: '/api/doctor' as const,
       responses: {
-        200: z.array(z.custom<typeof doctorAppointments.$inferSelect>())
+        200: z.array(z.custom<DoctorAppointment>())
+      }
+    },
+    delete: {
+      method: 'DELETE' as const,
+      path: '/api/doctor/:id' as const,
+      responses: {
+        200: z.object({ success: z.boolean() }),
+        404: errorSchemas.internal,
       }
     }
   },
@@ -41,7 +49,7 @@ export const api = {
       path: '/api/railway' as const,
       input: insertRailwaySchema,
       responses: {
-        201: z.custom<typeof railwayTickets.$inferSelect>(),
+        201: z.custom<RailwayTicket>(),
         400: errorSchemas.validation,
       }
     },
@@ -49,7 +57,15 @@ export const api = {
       method: 'GET' as const,
       path: '/api/railway' as const,
       responses: {
-        200: z.array(z.custom<typeof railwayTickets.$inferSelect>())
+        200: z.array(z.custom<RailwayTicket>())
+      }
+    },
+    delete: {
+      method: 'DELETE' as const,
+      path: '/api/railway/:id' as const,
+      responses: {
+        200: z.object({ success: z.boolean() }),
+        404: errorSchemas.internal,
       }
     }
   },
@@ -59,7 +75,7 @@ export const api = {
       path: '/api/flight' as const,
       input: insertFlightSchema,
       responses: {
-        201: z.custom<typeof flightBookings.$inferSelect>(),
+        201: z.custom<FlightBooking>(),
         400: errorSchemas.validation,
       }
     },
@@ -67,7 +83,15 @@ export const api = {
       method: 'GET' as const,
       path: '/api/flight' as const,
       responses: {
-        200: z.array(z.custom<typeof flightBookings.$inferSelect>())
+        200: z.array(z.custom<FlightBooking>())
+      }
+    },
+    delete: {
+      method: 'DELETE' as const,
+      path: '/api/flight/:id' as const,
+      responses: {
+        200: z.object({ success: z.boolean() }),
+        404: errorSchemas.internal,
       }
     }
   },
@@ -77,7 +101,7 @@ export const api = {
       path: '/api/hotel' as const,
       input: insertHotelSchema,
       responses: {
-        201: z.custom<typeof hotelBookings.$inferSelect>(),
+        201: z.custom<HotelBooking>(),
         400: errorSchemas.validation,
       }
     },
@@ -85,7 +109,15 @@ export const api = {
       method: 'GET' as const,
       path: '/api/hotel' as const,
       responses: {
-        200: z.array(z.custom<typeof hotelBookings.$inferSelect>())
+        200: z.array(z.custom<HotelBooking>())
+      }
+    },
+    delete: {
+      method: 'DELETE' as const,
+      path: '/api/hotel/:id' as const,
+      responses: {
+        200: z.object({ success: z.boolean() }),
+        404: errorSchemas.internal,
       }
     }
   },
@@ -95,7 +127,7 @@ export const api = {
       path: '/api/restaurant' as const,
       input: insertRestaurantSchema,
       responses: {
-        201: z.custom<typeof restaurantReservations.$inferSelect>(),
+        201: z.custom<RestaurantReservation>(),
         400: errorSchemas.validation,
       }
     },
@@ -103,7 +135,15 @@ export const api = {
       method: 'GET' as const,
       path: '/api/restaurant' as const,
       responses: {
-        200: z.array(z.custom<typeof restaurantReservations.$inferSelect>())
+        200: z.array(z.custom<RestaurantReservation>())
+      }
+    },
+    delete: {
+      method: 'DELETE' as const,
+      path: '/api/restaurant/:id' as const,
+      responses: {
+        200: z.object({ success: z.boolean() }),
+        404: errorSchemas.internal,
       }
     }
   },
@@ -113,7 +153,7 @@ export const api = {
       path: '/api/contact' as const,
       input: insertContactSchema,
       responses: {
-        201: z.custom<typeof contactMessages.$inferSelect>(),
+        201: z.custom<ContactMessage>(),
         400: errorSchemas.validation,
       }
     },
@@ -121,7 +161,15 @@ export const api = {
       method: 'GET' as const,
       path: '/api/contact' as const,
       responses: {
-        200: z.array(z.custom<typeof contactMessages.$inferSelect>())
+        200: z.array(z.custom<ContactMessage>())
+      }
+    },
+    delete: {
+      method: 'DELETE' as const,
+      path: '/api/contact/:id' as const,
+      responses: {
+        200: z.object({ success: z.boolean() }),
+        404: errorSchemas.internal,
       }
     }
   }

@@ -50,3 +50,36 @@ export function useCreateContactMessage() {
     }
   });
 }
+
+export function useDeleteContactMessage() {
+  const queryClient = useQueryClient();
+  const { toast } = useToast();
+
+  return useMutation({
+    mutationFn: async (id: string) => {
+      const res = await fetch(api.contact.delete.path.replace(":id", id), {
+        method: api.contact.delete.method,
+        credentials: "include",
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        throw new Error(data.message || "Failed to delete message");
+      }
+      return data;
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: [api.contact.list.path] });
+      toast({
+        title: "Success",
+        description: "Message deleted successfully.",
+      });
+    },
+    onError: (error) => {
+      toast({
+        title: "Error",
+        description: error.message,
+        variant: "destructive",
+      });
+    }
+  });
+}

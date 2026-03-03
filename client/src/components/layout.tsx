@@ -1,5 +1,5 @@
 import { Link, useLocation } from "wouter";
-import { Stethoscope, Train, Plane, Hotel, UtensilsCrossed, MessageSquare, LayoutDashboard, Menu, X } from "lucide-react";
+import { Stethoscope, Train, Plane, Hotel, UtensilsCrossed, MessageSquare, Menu, X } from "lucide-react";
 import { useState } from "react";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
@@ -24,11 +24,11 @@ export function Layout({ children }: { children: React.ReactNode }) {
           <div className="flex items-center justify-between h-16">
             {/* Logo */}
             <Link href="/" className="flex items-center gap-2 group">
-              <div className="w-8 h-8 rounded-lg bg-primary text-primary-foreground flex items-center justify-center font-bold text-lg shadow-sm group-hover:scale-105 transition-transform">
-                VT
+              <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-emerald-600 to-green-700 text-white flex items-center justify-center font-bold text-lg shadow-sm group-hover:scale-105 transition-transform">
+                S2
               </div>
-              <span className="font-display font-bold text-xl tracking-tight hidden sm:block">
-                VoiceTest Auto
+              <span className="font-display font-bold text-xl tracking-tight hidden sm:block text-emerald-700">
+                S2B
               </span>
             </Link>
 
@@ -52,15 +52,6 @@ export function Layout({ children }: { children: React.ReactNode }) {
                   </Link>
                 );
               })}
-              
-              <div className="w-px h-6 bg-border mx-2" />
-              
-              <Link href="/admin">
-                <Button variant={location === "/admin" ? "default" : "outline"} size="sm" className="gap-2">
-                  <LayoutDashboard className="w-4 h-4" />
-                  Admin
-                </Button>
-              </Link>
             </nav>
 
             {/* Mobile menu button */}
@@ -98,14 +89,6 @@ export function Layout({ children }: { children: React.ReactNode }) {
                 </Link>
               );
             })}
-            <div className="pt-2">
-              <Link href="/admin" onClick={() => setMobileMenuOpen(false)}>
-                <Button className="w-full gap-2" variant="outline">
-                  <LayoutDashboard className="w-4 h-4" />
-                  Admin Dashboard
-                </Button>
-              </Link>
-            </div>
           </div>
         )}
       </header>
@@ -115,7 +98,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
       </main>
 
       <footer className="border-t border-border/50 py-8 text-center text-sm text-muted-foreground">
-        <p>© {new Date().getFullYear()} VoiceTest Automation Platform. Built for schema-driven AI testing.</p>
+        <p>© {new Date().getFullYear()} S2B (Speak to Book). Your AI-powered booking assistant platform.</p>
       </footer>
     </div>
   );

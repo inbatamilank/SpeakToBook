@@ -141,5 +141,84 @@ export async function registerRoutes(
     }
   });
 
+  // --- Delete Endpoints ---
+  app.delete(api.doctor.delete.path, async (req, res) => {
+    try {
+      const success = await storage.deleteDoctorAppointment(req.params.id);
+      if (!success) {
+        return res.status(404).json({ message: "Not found" });
+      }
+      res.json({ success: true });
+    } catch (err) {
+      console.error("Delete doctor error:", err);
+      res.status(500).json({ message: "Internal server error", error: err instanceof Error ? err.message : "Unknown error" });
+    }
+  });
+
+  app.delete(api.railway.delete.path, async (req, res) => {
+    try {
+      const success = await storage.deleteRailwayTicket(req.params.id);
+      if (!success) {
+        return res.status(404).json({ message: "Not found" });
+      }
+      res.json({ success: true });
+    } catch (err) {
+      console.error("Delete railway error:", err);
+      res.status(500).json({ message: "Internal server error", error: err instanceof Error ? err.message : "Unknown error" });
+    }
+  });
+
+  app.delete(api.flight.delete.path, async (req, res) => {
+    try {
+      const success = await storage.deleteFlightBooking(req.params.id);
+      if (!success) {
+        return res.status(404).json({ message: "Not found" });
+      }
+      res.json({ success: true });
+    } catch (err) {
+      console.error("Delete flight error:", err);
+      res.status(500).json({ message: "Internal server error", error: err instanceof Error ? err.message : "Unknown error" });
+    }
+  });
+
+  app.delete(api.hotel.delete.path, async (req, res) => {
+    try {
+      const success = await storage.deleteHotelBooking(req.params.id);
+      if (!success) {
+        return res.status(404).json({ message: "Not found" });
+      }
+      res.json({ success: true });
+    } catch (err) {
+      console.error("Delete hotel error:", err);
+      res.status(500).json({ message: "Internal server error", error: err instanceof Error ? err.message : "Unknown error" });
+    }
+  });
+
+  app.delete(api.restaurant.delete.path, async (req, res) => {
+    try {
+      const success = await storage.deleteRestaurantReservation(req.params.id);
+      if (!success) {
+        return res.status(404).json({ message: "Not found" });
+      }
+      res.json({ success: true });
+    } catch (err) {
+      console.error("Delete restaurant error:", err);
+      res.status(500).json({ message: "Internal server error", error: err instanceof Error ? err.message : "Unknown error" });
+    }
+  });
+
+  app.delete(api.contact.delete.path, async (req, res) => {
+    try {
+      const success = await storage.deleteContactMessage(req.params.id);
+      if (!success) {
+        return res.status(404).json({ message: "Not found" });
+      }
+      res.json({ success: true });
+    } catch (err) {
+      console.error("Delete contact error:", err);
+      res.status(500).json({ message: "Internal server error", error: err instanceof Error ? err.message : "Unknown error" });
+    }
+  });
+
   return httpServer;
 }

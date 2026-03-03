@@ -50,3 +50,36 @@ export function useCreateRestaurantReservation() {
     }
   });
 }
+
+export function useDeleteRestaurantReservation() {
+  const queryClient = useQueryClient();
+  const { toast } = useToast();
+
+  return useMutation({
+    mutationFn: async (id: string) => {
+      const res = await fetch(api.restaurant.delete.path.replace(":id", id), {
+        method: api.restaurant.delete.method,
+        credentials: "include",
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        throw new Error(data.message || "Failed to delete reservation");
+      }
+      return data;
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: [api.restaurant.list.path] });
+      toast({
+        title: "Success",
+        description: "Reservation deleted successfully.",
+      });
+    },
+    onError: (error) => {
+      toast({
+        title: "Error",
+        description: error.message,
+        variant: "destructive",
+      });
+    }
+  });
+}

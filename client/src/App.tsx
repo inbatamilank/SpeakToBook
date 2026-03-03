@@ -14,7 +14,6 @@ import FlightForm from "@/pages/flight";
 import HotelForm from "@/pages/hotel";
 import RestaurantForm from "@/pages/restaurant";
 import ContactForm from "@/pages/contact";
-import AdminDashboard from "@/pages/admin";
 
 function Router() {
   return (
@@ -27,7 +26,6 @@ function Router() {
         <Route path="/hotel" component={HotelForm} />
         <Route path="/restaurant" component={RestaurantForm} />
         <Route path="/contact" component={ContactForm} />
-        <Route path="/admin" component={AdminDashboard} />
         <Route component={NotFound} />
       </Switch>
     </Layout>

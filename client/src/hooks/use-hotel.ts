@@ -50,3 +50,36 @@ export function useCreateHotelBooking() {
     }
   });
 }
+
+export function useDeleteHotelBooking() {
+  const queryClient = useQueryClient();
+  const { toast } = useToast();
+
+  return useMutation({
+    mutationFn: async (id: string) => {
+      const res = await fetch(api.hotel.delete.path.replace(":id", id), {
+        method: api.hotel.delete.method,
+        credentials: "include",
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        throw new Error(data.message || "Failed to delete booking");
+      }
+      return data;
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: [api.hotel.list.path] });
+      toast({
+        title: "Success",
+        description: "Booking deleted successfully.",
+      });
+    },
+    onError: (error) => {
+      toast({
+        title: "Error",
+        description: error.message,
+        variant: "destructive",
+      });
+    }
+  });
+}

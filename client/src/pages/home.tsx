@@ -3,24 +3,25 @@ import { Stethoscope, Train, Plane, Hotel, UtensilsCrossed, MessageSquare, Arrow
 import { Card, CardContent } from "@/components/ui/card";
 
 const systems = [
-  { name: "Doctor Appointments", desc: "Test healthcare scheduling flows", icon: Stethoscope, href: "/doctor", color: "bg-blue-50 text-blue-600 border-blue-200" },
-  { name: "Railway Tickets", desc: "Automate train booking scenarios", icon: Train, href: "/railway", color: "bg-emerald-50 text-emerald-600 border-emerald-200" },
-  { name: "Flight Booking", desc: "Test complex airline reservations", icon: Plane, href: "/flight", color: "bg-sky-50 text-sky-600 border-sky-200" },
-  { name: "Hotel Rooms", desc: "Verify hospitality booking systems", icon: Hotel, href: "/hotel", color: "bg-violet-50 text-violet-600 border-violet-200" },
-  { name: "Restaurant Reservation", desc: "Automate dining table workflows", icon: UtensilsCrossed, href: "/restaurant", color: "bg-orange-50 text-orange-600 border-orange-200" },
-  { name: "Contact Us", desc: "Test generic lead capture forms", icon: MessageSquare, href: "/contact", color: "bg-rose-50 text-rose-600 border-rose-200" },
+  { name: "Doctor Appointments", desc: "Book your healthcare appointments with voice", icon: Stethoscope, href: "/doctor", color: "bg-blue-50 text-blue-600 border-blue-200" },
+  { name: "Railway Tickets", desc: "Reserve your train journey instantly", icon: Train, href: "/railway", color: "bg-emerald-50 text-emerald-600 border-emerald-200" },
+  { name: "Flight Booking", desc: "Search and book your perfect flight", icon: Plane, href: "/flight", color: "bg-sky-50 text-sky-600 border-sky-200" },
+  { name: "Hotel Rooms", desc: "Find and reserve your ideal accommodation", icon: Hotel, href: "/hotel", color: "bg-violet-50 text-violet-600 border-violet-200" },
+  { name: "Restaurant Reservation", desc: "Reserve your table at top restaurants", icon: UtensilsCrossed, href: "/restaurant", color: "bg-orange-50 text-orange-600 border-orange-200" },
+  { name: "Contact Us", desc: "Get support and assistance anytime", icon: MessageSquare, href: "/contact", color: "bg-rose-50 text-rose-600 border-rose-200" },
 ];
 
 export default function Home() {
   return (
-    <div className="space-y-12 animate-in fade-in duration-500">
+    <div className="min-h-screen bg-gradient-to-br from-slate-950 via-slate-800 to-white">
+      <div className="space-y-12 animate-in fade-in duration-500 relative z-10">
       {/* Hero Section */}
       <div className="text-center max-w-3xl mx-auto space-y-6 pt-8">
-        <h1 className="text-4xl md:text-6xl font-bold tracking-tight text-foreground">
-          AI Voice Automation <span className="text-muted-foreground block mt-2">Testing Platform</span>
+        <h1 className="text-4xl md:text-6xl font-bold tracking-tight text-white">
+          Speak to Book <span className="block mt-2 text-emerald-300">Your Booking Made Simple & Smart</span>
         </h1>
-        <p className="text-lg md:text-xl text-muted-foreground">
-          A centralized suite of perfectly structured forms designed for validating AI-driven voice automation agents and web automation scripts.
+        <p className="text-lg md:text-xl text-slate-100">
+          A trusted, intelligent platform for voice-powered bookings. Reserve flights, hotels, restaurants, doctor appointments, trains, and more seamlessly.
         </p>
       </div>
 
@@ -44,5 +45,6 @@ export default function Home() {
         ))}
       </div>
     </div>
+  </div>
   );
 }

@@ -50,3 +50,36 @@ export function useCreateDoctorAppointment() {
     }
   });
 }
+
+export function useDeleteDoctorAppointment() {
+  const queryClient = useQueryClient();
+  const { toast } = useToast();
+
+  return useMutation({
+    mutationFn: async (id: string) => {
+      const res = await fetch(api.doctor.delete.path.replace(":id", id), {
+        method: api.doctor.delete.method,
+        credentials: "include",
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        throw new Error(data.message || "Failed to delete appointment");
+      }
+      return data;
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: [api.doctor.list.path] });
+      toast({
+        title: "Success",
+        description: "Appointment deleted successfully.",
+      });
+    },
+    onError: (error) => {
+      toast({
+        title: "Error",
+        description: error.message,
+        variant: "destructive",
+      });
+    }
+  });
+}

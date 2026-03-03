@@ -50,3 +50,36 @@ export function useCreateRailwayTicket() {
     }
   });
 }
+
+export function useDeleteRailwayTicket() {
+  const queryClient = useQueryClient();
+  const { toast } = useToast();
+
+  return useMutation({
+    mutationFn: async (id: string) => {
+      const res = await fetch(api.railway.delete.path.replace(":id", id), {
+        method: api.railway.delete.method,
+        credentials: "include",
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        throw new Error(data.message || "Failed to delete ticket");
+      }
+      return data;
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: [api.railway.list.path] });
+      toast({
+        title: "Success",
+        description: "Ticket deleted successfully.",
+      });
+    },
+    onError: (error) => {
+      toast({
+        title: "Error",
+        description: error.message,
+        variant: "destructive",
+      });
+    }
+  });
+}
