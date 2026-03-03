@@ -1,0 +1,168 @@
+Create a full-stack web application designed to test an AI voice automation web scraper.
+
+Tech Stack:
+
+* Frontend: HTML, CSS, JavaScript
+* Backend: Node.js with Express
+* Database: MongoDB using Mongoose
+* Voice Response: Use the browser Web Speech API (SpeechSynthesis) to give a voice response after successful form submission.
+
+General Requirements:
+
+* Responsive UI with a navigation bar.
+* Each form must contain many input fields to test automation tools.
+* Every input element must have clear id and name attributes.
+* Data from all forms must be stored in MongoDB.
+* After successful submission, the system should display a success message AND speak a voice confirmation using the browser speech synthesis API.
+
+Pages Required:
+
+1. Home Page
+
+* Navigation menu linking to all booking pages.
+* Brief description: "AI Voice Automation Testing Platform".
+* Buttons for all booking systems.
+
+2. Doctor Appointment Booking
+   Fields:
+
+* patientName
+* age
+* gender
+* phone
+* email
+* address
+* doctorName (dropdown)
+* department
+* appointmentDate
+* appointmentTime
+* symptoms
+* emergencyContactName
+* emergencyContactNumber
+* insuranceProvider
+
+After submission:
+Show message: "Doctor appointment booked successfully"
+Voice response: "Your doctor appointment has been booked successfully."
+
+3. Railway Ticket Booking
+   Fields:
+
+* passengerName
+* age
+* gender
+* phone
+* email
+* sourceStation
+* destinationStation
+* travelDate
+* trainName
+* classType
+* seatPreference
+* idProofType
+* idProofNumber
+* passengerCount
+* mealPreference
+
+Voice response:
+"Your railway ticket booking has been completed."
+
+4. Flight Booking
+   Fields:
+
+* passengerName
+* passportNumber
+* phone
+* email
+* departureCity
+* arrivalCity
+* departureDate
+* returnDate
+* airline
+* seatType
+* baggageWeight
+* mealPreference
+
+Voice response:
+"Your flight ticket has been booked successfully."
+
+5. Hotel Room Booking
+   Fields:
+
+* guestName
+* phone
+* email
+* checkinDate
+* checkoutDate
+* numberOfGuests
+* roomType
+* bedPreference
+* specialRequests
+* paymentMethod
+
+Voice response:
+"Your hotel room reservation is confirmed."
+
+6. Restaurant Table Reservation
+   Fields:
+
+* customerName
+* phone
+* email
+* numberOfGuests
+* reservationDate
+* reservationTime
+* seatingPreference
+* specialRequest
+
+Voice response:
+"Your restaurant table reservation has been confirmed."
+
+7. Contact Us Page
+   Fields:
+
+* name
+* email
+* phone
+* subject
+* message
+
+Voice response:
+"Your message has been sent successfully."
+
+Backend Requirements:
+
+* Create API routes for each form:
+  /api/doctor
+  /api/railway
+  /api/flight
+  /api/hotel
+  /api/restaurant
+  /api/contact
+
+* Store form data in MongoDB collections.
+
+* Use Mongoose schemas for each booking type.
+
+Admin Dashboard:
+
+* View all submissions from MongoDB.
+* Separate tables for each booking type.
+* Ability to filter by date.
+
+Folder Structure:
+
+* server.js
+* /models (MongoDB schemas)
+* /routes (API routes)
+* /public (HTML, CSS, JS)
+* /views (pages)
+
+Voice Feature Implementation:
+After successful form submission, trigger JavaScript:
+
+const msg = new SpeechSynthesisUtterance("Your booking has been completed successfully");
+speechSynthesis.speak(msg);
+
+Purpose:
+The website must be suitable for testing AI voice automation systems that automatically fill booking forms and interact with web pages.
