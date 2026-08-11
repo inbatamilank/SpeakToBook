@@ -7,14 +7,15 @@ if (!process.env.DATABASE_URL) {
   );
 }
 
+
 export async function connectDB() {
-  try {
-    await mongoose.connect(process.env.DATABASE_URL);
-    console.log("Connected to MongoDB");
-  } catch (error) {
-    console.error("Failed to connect to MongoDB:", error);
-    process.exit(1);
+  const databaseUrl = process.env.DATABASE_URL;
+
+  if (!databaseUrl) {
+    throw new Error("DATABASE_URL is not defined");
   }
+
+  await mongoose.connect(databaseUrl);
 }
 
 export { default as mongoose } from "mongoose";
